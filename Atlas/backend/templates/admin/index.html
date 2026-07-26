@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+.custom-admin-layout { display: flex; gap: 20px; align-items: flex-start; }
+.custom-admin-sidebar { width: 260px; padding: 20px; background: #f7f8fb; border: 1px solid #d7dbe4; border-radius: 10px; }
+.custom-admin-sidebar h2 { margin-top: 0; margin-bottom: 16px; font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; color: #0d4a8f; }
+.custom-admin-sidebar ul { list-style: none; padding: 0; margin: 0; }
+.custom-admin-sidebar li { margin-bottom: 12px; }
+.custom-admin-sidebar a { color: #0d4a8f; text-decoration: none; font-weight: 600; }
+.custom-admin-sidebar a:hover { text-decoration: underline; }
+.custom-admin-main { flex: 1; }
+.custom-admin-box { background: #fff; border: 1px solid #d7dbe4; padding: 18px; border-radius: 10px; margin-bottom: 20px; }
+.custom-admin-box h1 { margin-top: 0; }
+.custom-admin-module-list { display: grid; gap: 20px; }
+.custom-admin-module { border: 1px solid #e2e7ef; padding: 18px; border-radius: 10px; background: #fafbfc; }
+.custom-admin-module h3 { margin-top: 0; margin-bottom: 12px; font-size: 1rem; }
+.custom-admin-module ul { list-style: none; padding: 0; margin: 0; }
+.custom-admin-module li { margin-bottom: 8px; }
+.custom-admin-module a { text-decoration: none; color: #0d4a8f; }
+.custom-admin-module a:hover { text-decoration: underline; }
+</style>
+
+<div class="custom-admin-layout">
+    <aside class="custom-admin-sidebar">
+        <h2>CUSTUM_ADMIN</h2>
+        <ul>
+            <li><a href="{% url 'admin:custom_admin_attendancerecord_changelist' %}">Attendance records</a></li>
+            <li><a href="{% url 'admin:custom_admin_coursecategory_changelist' %}">Course categories</a></li>
+            <li><a href="{% url 'admin:custom_admin_courseenrollment_changelist' %}">Course enrollments</a></li>
+            <li><a href="{% url 'admin:custom_admin_course_changelist' %}">Courses</a></li>
+            <li><a href="{% url 'admin:custom_admin_lesson_changelist' %}">Lessons</a></li>
+            <li><a href="{% url 'admin:custom_admin_sitebranding_changelist' %}">Site Branding</a></li>
+            <li><a href="{% url 'admin:custom_admin_websiteimage_changelist' %}">Website images</a></li>
+        </ul>
+    </aside>
+
+    <section class="custom-admin-main">
+        <div class="custom-admin-box">
+            <h1>{% trans "Site administration" %}</h1>
+            <p>{% trans "Use the links on the left to manage attendance, courses, and website branding." %}</p>
+        </div>
+
+        {% if app_list %}
+            <div class="custom-admin-module-list">
+                {% for app in app_list %}
+                    <div class="custom-admin-module">
+                        <h3>{{ app.name }}</h3>
+                        <ul>
+                            {% for model in app.models %}
+                                <li><a href="{{ model.admin_url }}">{{ model.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
